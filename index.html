@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B4: News Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: sans-serif; background-color: #f0f2f5; padding: 40px; }
+
+.page-title { text-align: center; margin-bottom: 40px; color: #333; }
+
+/* Grid Layout */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.news-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.news-card:hover { transform: translateY(-10px); }
+
+.news-card img { width: 100%; height: 200px; object-fit: cover; }
+.content { padding: 20px; }
+.date { font-size: 0.85em; color: #888; }
+h3 { margin: 10px 0; color: #222; }
+.full-text { display: none; margin-top: 15px; color: #555; font-style: italic; }
+
+.read-more {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+<body>
+
+    <div class="container">
+        <h1 class="page-title">B4: News page</h1>
+
+        <div class="news-grid">
+            <article class="news-card">
+                <img src="https://picsum.photos/400/250?random=1" alt="News Image">
+                <div class="content">
+                    <span class="date">24-июнь, 2026</span>
+                    <h3>Технологиялык өнүгүү</h3>
+                    <p class="summary">Жаңы жасалма интеллект инструменттери жумуш процессин кантип жеңилдетип жатат?</p>
+                    <button class="read-more">Кененирээк</button>
+                    <p class="full-text">Бул жерде толук маалымат жайгашат. Технологиялар күн санап өнүгүп, биздин жашообузду өзгөртүүдө.</p>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <img src="https://picsum.photos/400/250?random=2" alt="News Image">
+                <div class="content">
+                    <span class="date">24-июнь, 2026</span>
+                    <h3>Экологиялык долбоор</h3>
+                    <p class="summary">Шаар ичиндеги жашыл аянттарды көбөйтүү боюнча жаңы демилге башталды.</p>
+                    <button class="read-more">Кененирээк</button>
+                    <p class="full-text">Шаарды жашылдандыруу аркылуу абанын сапатын жакшыртуу жана жарандарга ыңгайлуу шарт түзүү максатында иштер жүрүүдө.</p>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <img src="https://picsum.photos/400/250?random=3" alt="News Image">
+                <div class="content">
+                    <span class="date">24-июнь, 2026</span>
+                    <h3>Спорт жанылыктары</h3>
+                    <p class="summary">Жергиликтүү команда эл аралык турнирде алдыңкы орунду камсыз кылды.</p>
+                    <button class="read-more">Кененирээк</button>
+                    <p class="full-text">Биздин спортчулар талыкпаган эмгектин арты менен жеңишке жетишип, өлкөбүздүн атын чыгарышты.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <script src="script.js">
+        document.querySelectorAll('.read-more').forEach(button => {
+    button.addEventListener('click', () => {
+        const card = button.parentElement;
+        const fullText = card.querySelector('.full-text');
+        
+        if (fullText.style.display === 'block') {
+            fullText.style.display = 'none';
+            button.textContent = 'Кененирээк';
+        } else {
+            fullText.style.display = 'block';
+            button.textContent = 'Жашыруу';
+        }
+    });
+});
+    </script>
+</body>
+</html>
